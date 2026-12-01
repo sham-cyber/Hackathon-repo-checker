@@ -8,24 +8,23 @@ It uses a Replit-tested JsonCpp baseline to generate five feature-development
 tasks and exports them in Harbor's standard package layout. The selected target
 repository is never modified.
 
-> **New here?** Start with [`START_HERE.md`](START_HERE.md). It explains how to
-> download the five Harbor task folders, make a ZIP, and run the checks without
-> needing to understand the factory code.
+> **New here?** Start with [`START_HERE.md`](START_HERE.md). It shows how to run
+> Harbor directly on the task folders already in this repository.
 
 ## Quick start for the Harbor export
 
-The five ready-made task folders are in `harbor-export/`. To make one portable
-ZIP containing those folders and the plain-language guide, run:
+The five ready-made task folders are in `harbor-export/`. No separate export
+step is needed. To run one task directly:
 
 ```sh
-python3 export_harbor_tasks.py
+harbor run -p ./harbor-export/escape-forward-slashes -a nop -k 1
+harbor run -p ./harbor-export/escape-forward-slashes -a oracle -k 1
 ```
 
-This creates `harbor-tasks.zip` in the repository root. To preview the ten
-`nop`/`oracle` commands without starting Harbor, run
-`python3 run_harbor_trials.py --dry-run`. To run them after installing Harbor
-0.25.x and Docker, run `python3 run_harbor_trials.py`; it asks for confirmation
-first. Real Harbor rewards must still be checked in each saved trial result.
+To preview commands for all five tasks without starting Harbor, run
+`python3 run_harbor_trials.py --dry-run`. To run all ten `nop`/`oracle` trials
+after installing Harbor 0.25.x and Docker, run `python3 run_harbor_trials.py`;
+it asks for confirmation first. Check each saved result's actual reward.
 
 ## Supported target
 

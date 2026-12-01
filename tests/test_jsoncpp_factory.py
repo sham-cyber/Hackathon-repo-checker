@@ -5,12 +5,10 @@ import os
 import subprocess
 import tempfile
 import unittest
-import zipfile
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-import export_harbor_tasks
 import run_harbor_trials
 from task_factory import harbor_factory, jsoncpp_cli
 from task_factory.definitions import BASE_COMMIT, TASKS
@@ -81,28 +79,6 @@ class JsonCppFactoryTest(unittest.TestCase):
         self.assertEqual(result["validation"]["status"], "pending")
         self.assertTrue((package_dir / "solution/reference.patch").is_file())
 
-    def test_export_zip_contains_all_task_packages_and_human_guide(self) -> None:
-        repository_root = Path(__file__).resolve().parents[1]
-        archive_path = self.root / "harbor-tasks.zip"
-        task_ids = export_harbor_tasks.create_archive(
-            repository_root / "harbor-export",
-            archive_path,
-            repository_root / "START_HERE.md",
-        )
-        self.assertEqual(len(task_ids), 5)
-        with zipfile.ZipFile(archive_path) as archive:
-            entries = set(archive.namelist())
-        self.assertIn("harbor-tasks/START_HERE.md", entries)
-        for task_id in task_ids:
-            for relative in (
-                "task.toml",
-                "instruction.md",
-                "environment/Dockerfile",
-                "solution/solve.sh",
-                "tests/test.sh",
-            ):
-                self.assertIn(f"harbor-tasks/{task_id}/{relative}", entries)
-
     def test_trial_helper_builds_ten_distinct_commands_for_five_tasks(self) -> None:
         packages = [self.root / f"task-{index}" for index in range(5)]
         commands = run_harbor_trials.trial_commands(packages, self.root / "runs")
@@ -111,6 +87,20 @@ class JsonCppFactoryTest(unittest.TestCase):
         self.assertEqual(len({command[3] for command in commands}), 5)
         self.assertTrue(all(command[1] == "run" for command in commands))
         self.assertTrue(all(command[command.index("-k") + 1] == "1" for command in commands))
+
+    def test_harbor_export_contains_five_direct_task_folders(self) -> None:
+        repository_root = Path(__file__).resolve().parents[1]
+        packages = run_harbor_trials.task_packages(repository_root / "harbor-export")
+        self.assertEqual(len(packages), 5)
+        for package in packages:
+            for relative in (
+                "task.toml",
+                "instruction.md",
+                "environment/Dockerfile",
+                "solution/solve.sh",
+                "tests/test.sh",
+            ):
+                self.assertTrue((package / relative).is_file(), f"{package.name}/{relative}")
 
     def test_seed_selection_is_repeatable_and_varies_across_five_families(self) -> None:
         ids = []
