@@ -8,6 +8,25 @@ It uses a Replit-tested JsonCpp baseline to generate five feature-development
 tasks and exports them in Harbor's standard package layout. The selected target
 repository is never modified.
 
+> **New here?** Start with [`START_HERE.md`](START_HERE.md). It explains how to
+> download the five Harbor task folders, make a ZIP, and run the checks without
+> needing to understand the factory code.
+
+## Quick start for the Harbor export
+
+The five ready-made task folders are in `harbor-export/`. To make one portable
+ZIP containing those folders and the plain-language guide, run:
+
+```sh
+python3 export_harbor_tasks.py
+```
+
+This creates `harbor-tasks.zip` in the repository root. To preview the ten
+`nop`/`oracle` commands without starting Harbor, run
+`python3 run_harbor_trials.py --dry-run`. To run them after installing Harbor
+0.25.x and Docker, run `python3 run_harbor_trials.py`; it asks for confirmation
+first. Real Harbor rewards must still be checked in each saved trial result.
+
 ## Supported target
 
 - Repository: <https://github.com/open-source-parsers/jsoncpp>
