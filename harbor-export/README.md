@@ -20,11 +20,11 @@ No Harbor or model-agent trial was started during generation. Every
 `harbor_status` remains `pending` until a real Harbor `nop`/`oracle` trial (and
 any optional agent run) is recorded.
 
-Run a package outside Replit with Harbor 0.25.x and Docker installed:
+Run a package from the repository root with Harbor 0.25.x and Docker installed:
 
 ```sh
-harbor run -p ./escape-forward-slashes -a nop
-harbor run -p ./escape-forward-slashes -a oracle
+harbor run -p ./harbor-export/seed-0-escape-forward-slashes -a nop
+harbor run -p ./harbor-export/seed-0-escape-forward-slashes -a oracle
 ```
 
 The package includes its own pinned source archive and does not clone the

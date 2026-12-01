@@ -17,8 +17,8 @@ The five ready-made task folders are in `harbor-export/`. No separate export
 step is needed. To run one task directly:
 
 ```sh
-harbor run -p ./harbor-export/escape-forward-slashes -a nop -k 1
-harbor run -p ./harbor-export/escape-forward-slashes -a oracle -k 1
+harbor run -p ./harbor-export/seed-0-escape-forward-slashes -a nop -k 1
+harbor run -p ./harbor-export/seed-0-escape-forward-slashes -a oracle -k 1
 ```
 
 To preview commands for all five tasks without starting Harbor, run
@@ -91,7 +91,7 @@ validation in a disposable temporary clone:
 ```sh
 PYTHONPATH=. python3 -m task_factory generate \
   --target ../jsoncpp --seed-mode selected --seed 0 \
-  --out ./harbor-export/escape-forward-slashes
+  --out ./runs/seed-0-escape-forward-slashes
 ```
 
 Use `--generation-only` to export without local validation. Such a package stays
@@ -159,8 +159,8 @@ model-agent trials are opt-in and remain `pending` until actually run.
 After installing Harbor 0.25.x and Docker, run each exported task explicitly:
 
 ```sh
-harbor run -p ./harbor-export/escape-forward-slashes -a nop
-harbor run -p ./harbor-export/escape-forward-slashes -a oracle
+harbor run -p ./harbor-export/seed-0-escape-forward-slashes -a nop
+harbor run -p ./harbor-export/seed-0-escape-forward-slashes -a oracle
 ```
 
 These commands are examples only; this branch does not start Harbor or model

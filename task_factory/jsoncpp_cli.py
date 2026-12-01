@@ -204,10 +204,28 @@ def _compare(args: argparse.Namespace) -> int:
     for seed in args.seeds:
         if args.load_from:
             task = TASKS[seed % len(TASKS)]
-            package_path = Path(args.load_from).expanduser().resolve() / task.task_id
+            load_root = Path(args.load_from).expanduser().resolve()
+            package_path = load_root / task.task_id
             manifest_path = package_path / "manifest.json"
             if not manifest_path.is_file():
-                raise FactoryError(f"no generated package found for seed {seed}: {package_path}")
+                package_path = None
+                if load_root.is_dir():
+                    for candidate in sorted(load_root.iterdir()):
+                        candidate_manifest = candidate / "manifest.json"
+                        if not candidate.is_dir() or not candidate_manifest.is_file():
+                            continue
+                        candidate_data = json.loads(candidate_manifest.read_text(encoding="utf-8"))
+                        if (
+                            candidate_data.get("seed") == seed
+                            and candidate_data.get("task_id") == task.task_id
+                        ):
+                            package_path = candidate
+                            manifest_path = candidate_manifest
+                            break
+                if package_path is None:
+                    raise FactoryError(
+                        f"no generated package found for seed {seed}: {load_root}"
+                    )
             package = json.loads(manifest_path.read_text(encoding="utf-8"))
             if package.get("seed") != seed or package.get("task_id") != task.task_id:
                 raise FactoryError(f"loaded package does not match seed {seed}: {package_path}")

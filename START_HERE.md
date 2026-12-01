@@ -9,6 +9,16 @@ The ready-made task folders are in `harbor-export/`. Each folder containing
 `task.toml` is one Harbor task. It includes the instructions, Docker setup,
 reference solution, and tests.
 
+Folders start with their seed number, so they stay in a predictable order:
+
+| Seed | Folder | Feature |
+|---:|---|---|
+| 0 | `seed-0-escape-forward-slashes` | Configure slash escaping |
+| 1 | `seed-1-omit-null-object-members` | Omit null object members |
+| 2 | `seed-2-configurable-right-margin` | Configure pretty-print width |
+| 3 | `seed-3-safe-integer-predicate` | Check safe integer values |
+| 4 | `seed-4-json-pointer-lookup` | Look up values by JSON Pointer |
+
 You do not need to export, zip, or unzip the task folders. Get the repository
 onto a computer where Harbor and Docker are installed, then open a terminal in
 the repository folder. If you use Git, the one-time download command is:
@@ -23,8 +33,8 @@ cd Hackathon-repo-checker
 Replace the folder name below with any task folder in `harbor-export/`:
 
 ```sh
-harbor run -p ./harbor-export/escape-forward-slashes -a nop -k 1
-harbor run -p ./harbor-export/escape-forward-slashes -a oracle -k 1
+harbor run -p ./harbor-export/seed-0-escape-forward-slashes -a nop -k 1
+harbor run -p ./harbor-export/seed-0-escape-forward-slashes -a oracle -k 1
 ```
 
 The `-p` value points Harbor directly to the task folder. You do not upload or

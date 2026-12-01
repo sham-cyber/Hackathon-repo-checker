@@ -92,6 +92,16 @@ class JsonCppFactoryTest(unittest.TestCase):
         repository_root = Path(__file__).resolve().parents[1]
         packages = run_harbor_trials.task_packages(repository_root / "harbor-export")
         self.assertEqual(len(packages), 5)
+        self.assertEqual(
+            [package.name for package in packages],
+            [
+                "seed-0-escape-forward-slashes",
+                "seed-1-omit-null-object-members",
+                "seed-2-configurable-right-margin",
+                "seed-3-safe-integer-predicate",
+                "seed-4-json-pointer-lookup",
+            ],
+        )
         for package in packages:
             for relative in (
                 "task.toml",
@@ -256,7 +266,7 @@ class JsonCppFactoryTest(unittest.TestCase):
 
         loaded_root = self.root / "load-existing"
         for seed, task in enumerate(TASKS[:2]):
-            self.generate(seed, loaded_root / task.task_id)
+            self.generate(seed, loaded_root / f"seed-{seed}-{task.task_id}")
         loaded_report = self.root / "loaded-comparison.md"
         loaded_json = self.root / "loaded-comparison.json"
         exit_code = jsoncpp_cli._compare(
