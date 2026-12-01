@@ -1,0 +1,17 @@
+{
+  "family": "value-navigation",
+  "goal": "Add const and mutable Value::findByJsonPointer(const String&) lookups. Support the empty root pointer, object names with RFC 6901 ~0/~1 escapes, and canonical array indexes. Return nullptr for invalid escapes, malformed indexes, missing members, out-of-range indexes, and traversal through scalars.",
+  "native_test_command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJSONCPP_WITH_TESTS=ON; cmake --build build --parallel 2; ctest --test-dir build --output-on-failure; compile tests/feature_test.cpp and run every fail_to_pass case",
+  "patch_targets": [
+    "include/json/value.h",
+    "src/lib_json/json_value.cpp"
+  ],
+  "repository_url": "https://github.com/open-source-parsers/jsoncpp",
+  "seed": 4,
+  "seed_mode": "selected",
+  "solution_summary": "Add RFC 6901 JSON Pointer lookup; touches include/json/value.h, src/lib_json/json_value.cpp",
+  "target_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
+  "task_family": "value-navigation",
+  "task_id": "json-pointer-lookup",
+  "title": "Add RFC 6901 JSON Pointer lookup"
+}

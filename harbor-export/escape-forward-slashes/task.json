@@ -1,0 +1,16 @@
+{
+  "family": "writer-encoding",
+  "goal": "Add a StreamWriterBuilder setting named escapeForwardSlashes. When true, escape every forward slash in JSON string values and object member names as \\/; when false or omitted, preserve the existing unescaped output.",
+  "native_test_command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJSONCPP_WITH_TESTS=ON; cmake --build build --parallel 2; ctest --test-dir build --output-on-failure; compile tests/feature_test.cpp and run every fail_to_pass case",
+  "patch_targets": [
+    "src/lib_json/json_writer.cpp"
+  ],
+  "repository_url": "https://github.com/open-source-parsers/jsoncpp",
+  "seed": 0,
+  "seed_mode": "selected",
+  "solution_summary": "Add configurable forward-slash escaping; touches src/lib_json/json_writer.cpp",
+  "target_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
+  "task_family": "writer-encoding",
+  "task_id": "escape-forward-slashes",
+  "title": "Add configurable forward-slash escaping"
+}

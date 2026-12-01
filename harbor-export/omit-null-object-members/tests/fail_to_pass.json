@@ -1,0 +1,16 @@
+{
+  "tests": [
+    {
+      "description": "Omits null members from a top-level object.",
+      "id": "top-level"
+    },
+    {
+      "description": "Omits null members from nested objects.",
+      "id": "nested-object"
+    },
+    {
+      "description": "Writes an object with only null members as an empty object.",
+      "id": "all-null"
+    }
+  ]
+}

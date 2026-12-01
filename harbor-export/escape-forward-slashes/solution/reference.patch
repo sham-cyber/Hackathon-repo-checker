@@ -1,0 +1,132 @@
+diff --git a/src/lib_json/json_writer.cpp b/src/lib_json/json_writer.cpp
+index ac14eb1..47998e9 100644
+--- a/src/lib_json/json_writer.cpp
++++ b/src/lib_json/json_writer.cpp
+@@ -211,11 +211,12 @@ static void appendHex(String& result, unsigned ch) {
+ }
+ 
+ static String valueToQuotedStringN(const char* value, size_t length,
+-                                   bool emitUTF8 = false) {
++                                   bool emitUTF8 = false,
++                                   bool escapeForwardSlashes = false) {
+   if (value == nullptr)
+     return "";
+ 
+-  if (!doesAnyCharRequireEscaping(value, length))
++  if (!escapeForwardSlashes && !doesAnyCharRequireEscaping(value, length))
+     return String("\"") + value + "\"";
+   // We have to walk value and escape any special characters.
+   // Appending to String is not efficient, but this should be rare.
+@@ -248,14 +249,12 @@ static String valueToQuotedStringN(const char* value, size_t length,
+     case '\t':
+       result += "\\t";
+       break;
+-    // case '/':
+-    // Even though \/ is considered a legal escape in JSON, a bare
+-    // slash is also legal, so I see no reason to escape it.
+-    // (I hope I am not misunderstanding something.)
+-    // blep notes: actually escaping \/ may be useful in javascript to avoid </
+-    // sequence.
+-    // Should add a flag to allow this compatibility mode and prevent this
+-    // sequence from occurring.
++    case '/':
++      if (escapeForwardSlashes)
++        result += "\\/";
++      else
++        appendRaw(result, '/');
++      break;
+     default: {
+       if (emitUTF8) {
+         unsigned codepoint = static_cast<unsigned char>(*c);
+@@ -821,8 +820,8 @@ struct BuiltStyledStreamWriter : public StreamWriter {
+   BuiltStyledStreamWriter(String indentation, CommentStyle::Enum cs,
+                           String colonSymbol, String nullSymbol,
+                           String endingLineFeedSymbol, bool useSpecialFloats,
+-                          bool emitUTF8, unsigned int precision,
+-                          PrecisionType precisionType);
++                          bool emitUTF8, bool escapeForwardSlashes,
++                          unsigned int precision, PrecisionType precisionType);
+   int write(Value const& root, OStream* sout) override;
+ 
+ private:
+@@ -852,19 +851,22 @@ private:
+   bool indented_ : 1;
+   bool useSpecialFloats_ : 1;
+   bool emitUTF8_ : 1;
++  bool escapeForwardSlashes_ : 1;
+   unsigned int precision_;
+   PrecisionType precisionType_;
+ };
+ BuiltStyledStreamWriter::BuiltStyledStreamWriter(
+     String indentation, CommentStyle::Enum cs, String colonSymbol,
+     String nullSymbol, String endingLineFeedSymbol, bool useSpecialFloats,
+-    bool emitUTF8, unsigned int precision, PrecisionType precisionType)
++    bool emitUTF8, bool escapeForwardSlashes, unsigned int precision,
++    PrecisionType precisionType)
+     : rightMargin_(74), indentation_(std::move(indentation)), cs_(cs),
+       colonSymbol_(std::move(colonSymbol)), nullSymbol_(std::move(nullSymbol)),
+       endingLineFeedSymbol_(std::move(endingLineFeedSymbol)),
+       addChildValues_(false), indented_(false),
+       useSpecialFloats_(useSpecialFloats), emitUTF8_(emitUTF8),
+-      precision_(precision), precisionType_(precisionType) {}
++      escapeForwardSlashes_(escapeForwardSlashes), precision_(precision),
++      precisionType_(precisionType) {}
+ int BuiltStyledStreamWriter::write(Value const& root, OStream* sout) {
+   sout_ = sout;
+   addChildValues_ = false;
+@@ -902,7 +904,8 @@ void BuiltStyledStreamWriter::writeValue(Value const& value) {
+     bool ok = value.getString(&str, &end);
+     if (ok)
+       pushValue(
+-          valueToQuotedStringN(str, static_cast<size_t>(end - str), emitUTF8_));
++          valueToQuotedStringN(str, static_cast<size_t>(end - str), emitUTF8_,
++                                     escapeForwardSlashes_));
+     else
+       pushValue("");
+     break;
+@@ -926,7 +929,8 @@ void BuiltStyledStreamWriter::writeValue(Value const& value) {
+         Value const& childValue = value[name];
+         writeCommentBeforeValue(childValue);
+         writeWithIndent(
+-            valueToQuotedStringN(name.data(), name.length(), emitUTF8_));
++            valueToQuotedStringN(name.data(), name.length(), emitUTF8_,
++                             escapeForwardSlashes_));
+         *sout_ << colonSymbol_;
+         writeValue(childValue);
+         if (++it == members.end()) {
+@@ -1109,6 +1113,8 @@ StreamWriter* StreamWriterBuilder::newStreamWriter() const {
+   const bool dnp = settings_["dropNullPlaceholders"].asBool();
+   const bool usf = settings_["useSpecialFloats"].asBool();
+   const bool emitUTF8 = settings_["emitUTF8"].asBool();
++  const bool escapeForwardSlashes =
++      settings_["escapeForwardSlashes"].asBool();
+   unsigned int pre = settings_["precision"].asUInt();
+   CommentStyle::Enum cs = CommentStyle::All;
+   if (cs_str == "All") {
+@@ -1140,8 +1146,8 @@ StreamWriter* StreamWriterBuilder::newStreamWriter() const {
+     pre = 17;
+   String endingLineFeedSymbol;
+   return new BuiltStyledStreamWriter(indentation, cs, colonSymbol, nullSymbol,
+-                                     endingLineFeedSymbol, usf, emitUTF8, pre,
+-                                     precisionType);
++                                     endingLineFeedSymbol, usf, emitUTF8,
++                                     escapeForwardSlashes, pre, precisionType);
+ }
+ 
+ bool StreamWriterBuilder::validate(Json::Value* invalid) const {
+@@ -1152,6 +1158,7 @@ bool StreamWriterBuilder::validate(Json::Value* invalid) const {
+       "dropNullPlaceholders",
+       "useSpecialFloats",
+       "emitUTF8",
++      "escapeForwardSlashes",
+       "precision",
+       "precisionType",
+   };
+@@ -1179,6 +1186,7 @@ void StreamWriterBuilder::setDefaults(Json::Value* settings) {
+   (*settings)["dropNullPlaceholders"] = false;
+   (*settings)["useSpecialFloats"] = false;
+   (*settings)["emitUTF8"] = false;
++  (*settings)["escapeForwardSlashes"] = false;
+   (*settings)["precision"] = 17;
+   (*settings)["precisionType"] = "significant";
+   //! [StreamWriterBuilderDefaults]

@@ -1,0 +1,62 @@
+diff --git a/src/lib_json/json_writer.cpp b/src/lib_json/json_writer.cpp
+index ac14eb1..e365807 100644
+--- a/src/lib_json/json_writer.cpp
++++ b/src/lib_json/json_writer.cpp
+@@ -821,8 +821,8 @@ struct BuiltStyledStreamWriter : public StreamWriter {
+   BuiltStyledStreamWriter(String indentation, CommentStyle::Enum cs,
+                           String colonSymbol, String nullSymbol,
+                           String endingLineFeedSymbol, bool useSpecialFloats,
+-                          bool emitUTF8, unsigned int precision,
+-                          PrecisionType precisionType);
++                          bool emitUTF8, unsigned int rightMargin,
++                          unsigned int precision, PrecisionType precisionType);
+   int write(Value const& root, OStream* sout) override;
+ 
+ private:
+@@ -858,8 +858,9 @@ private:
+ BuiltStyledStreamWriter::BuiltStyledStreamWriter(
+     String indentation, CommentStyle::Enum cs, String colonSymbol,
+     String nullSymbol, String endingLineFeedSymbol, bool useSpecialFloats,
+-    bool emitUTF8, unsigned int precision, PrecisionType precisionType)
+-    : rightMargin_(74), indentation_(std::move(indentation)), cs_(cs),
++    bool emitUTF8, unsigned int rightMargin, unsigned int precision,
++    PrecisionType precisionType)
++    : rightMargin_(rightMargin), indentation_(std::move(indentation)), cs_(cs),
+       colonSymbol_(std::move(colonSymbol)), nullSymbol_(std::move(nullSymbol)),
+       endingLineFeedSymbol_(std::move(endingLineFeedSymbol)),
+       addChildValues_(false), indented_(false),
+@@ -1109,6 +1110,7 @@ StreamWriter* StreamWriterBuilder::newStreamWriter() const {
+   const bool dnp = settings_["dropNullPlaceholders"].asBool();
+   const bool usf = settings_["useSpecialFloats"].asBool();
+   const bool emitUTF8 = settings_["emitUTF8"].asBool();
++  unsigned int rightMargin = settings_["rightMargin"].asUInt();
+   unsigned int pre = settings_["precision"].asUInt();
+   CommentStyle::Enum cs = CommentStyle::All;
+   if (cs_str == "All") {
+@@ -1140,8 +1142,8 @@ StreamWriter* StreamWriterBuilder::newStreamWriter() const {
+     pre = 17;
+   String endingLineFeedSymbol;
+   return new BuiltStyledStreamWriter(indentation, cs, colonSymbol, nullSymbol,
+-                                     endingLineFeedSymbol, usf, emitUTF8, pre,
+-                                     precisionType);
++                                     endingLineFeedSymbol, usf, emitUTF8,
++                                     rightMargin, pre, precisionType);
+ }
+ 
+ bool StreamWriterBuilder::validate(Json::Value* invalid) const {
+@@ -1152,6 +1154,7 @@ bool StreamWriterBuilder::validate(Json::Value* invalid) const {
+       "dropNullPlaceholders",
+       "useSpecialFloats",
+       "emitUTF8",
++      "rightMargin",
+       "precision",
+       "precisionType",
+   };
+@@ -1179,6 +1182,7 @@ void StreamWriterBuilder::setDefaults(Json::Value* settings) {
+   (*settings)["dropNullPlaceholders"] = false;
+   (*settings)["useSpecialFloats"] = false;
+   (*settings)["emitUTF8"] = false;
++  (*settings)["rightMargin"] = 74;
+   (*settings)["precision"] = 17;
+   (*settings)["precisionType"] = "significant";
+   //! [StreamWriterBuilderDefaults]

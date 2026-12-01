@@ -1,0 +1,33 @@
+schema_version = "1.4"
+
+[task]
+name = "innodata-jsoncpp/escape-forward-slashes"
+description = "Add configurable forward-slash escaping"
+authors = [
+  { name = "Muhammad Saad Cheema" },
+  { name = "Sham Ratan Mohite" },
+]
+
+[metadata]
+category = "programming"
+task_family = "writer-encoding"
+repository_url = "https://github.com/open-source-parsers/jsoncpp"
+base_commit = "8519b8381f3c741ad1421f88237b1deda0b11412"
+target_license = "MIT"
+target_files = ["src/lib_json/json_writer.cpp"]
+seed = 0
+seed_mode = "selected"
+reward_contract = "fractional 0.0-1.0; upstream regressions must pass"
+
+[environment]
+workdir = "/workspace"
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096
+storage_mb = 8192
+
+[agent]
+timeout_sec = 1800
+
+[verifier]
+timeout_sec = 600

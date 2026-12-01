@@ -1,0 +1,70 @@
+{
+  "family": "value-navigation",
+  "generated_at": "2026-12-01T04:10:22.877485+00:00",
+  "goal": "Add const and mutable Value::findByJsonPointer(const String&) lookups. Support the empty root pointer, object names with RFC 6901 ~0/~1 escapes, and canonical array indexes. Return nullptr for invalid escapes, malformed indexes, missing members, out-of-range indexes, and traversal through scalars.",
+  "harbor_status": "pending",
+  "model_agent_status": "not_requested",
+  "native_test_command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJSONCPP_WITH_TESTS=ON; cmake --build build --parallel 2; ctest --test-dir build --output-on-failure; compile tests/feature_test.cpp and run every fail_to_pass case",
+  "patch_targets": [
+    "include/json/value.h",
+    "src/lib_json/json_value.cpp"
+  ],
+  "reference_patch_sha256": "23210e6790049e18c01cc0083d2162e068060e91ef630d7cdda2134b1b68010e",
+  "repository_url": "https://github.com/open-source-parsers/jsoncpp",
+  "seed": 4,
+  "seed_mode": "selected",
+  "solution_summary": "Add RFC 6901 JSON Pointer lookup; touches include/json/value.h, src/lib_json/json_value.cpp",
+  "target_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
+  "target_license": "MIT",
+  "task_family": "value-navigation",
+  "task_id": "json-pointer-lookup",
+  "title": "Add RFC 6901 JSON Pointer lookup",
+  "validation": {
+    "baseline_coverage_percent": null,
+    "baseline_output_tail": "\nTesting CharReaderAllowSpecialFloatsTest/specialFloat: OK\nTesting CharReaderAllowSpecialFloatsTest/issue209: OK\nTesting EscapeSequenceTest/readerParseEscapeSequence: OK\nTesting EscapeSequenceTest/charReaderParseEscapeSequence: OK\nTesting EscapeSequenceTest/writeEscapeSequence: OK\nTesting BuilderTest/settings: OK\nTesting BomTest/skipBom: OK\nTesting BomTest/notSkipBom: OK\nTesting IteratorTest/members: OK\nTesting IteratorTest/convert: OK\nTesting IteratorTest/decrement: OK\nTesting IteratorTest/reverseIterator: OK\nTesting IteratorTest/distance: OK\nTesting IteratorTest/nullValues: OK\nTesting IteratorTest/staticStringKey: OK\nTesting IteratorTest/names: OK\nTesting IteratorTest/indexes: OK\nTesting IteratorTest/constness: OK\nTesting RValueTest/moveConstruction: OK\nTesting FuzzTest/fuzzDoesntCrash: OK\nTesting ParseWithStructuredErrorsTest/success: OK\nTesting ParseWithStructuredErrorsTest/singleError: OK\nTesting MemberTemplateAs/BehavesSameAsNamedAs: OK\nTesting MemberTemplateIs/BehavesSameAsNamedIs: OK\nTesting VersionTest/VersionNumbersMatch: OK\nTesting VersionTest/RuntimeVersionString: OK\nAll 127 tests passed\n[100%] Built target jsoncpp_test\nInternal ctest changing into directory: /tmp/jsoncpp-local-validation-fnnivnoo/repo/build\nTest project /tmp/jsoncpp-local-validation-fnnivnoo/repo/build\n    Start 1: jsoncpp_readerwriter\n1/3 Test #1: jsoncpp_readerwriter ................   Passed    1.23 sec\n    Start 2: jsoncpp_readerwriter_json_checker\n2/3 Test #2: jsoncpp_readerwriter_json_checker ...   Passed    1.60 sec\n    Start 3: jsoncpp_test\n3/3 Test #3: jsoncpp_test ........................   Passed    0.01 sec\n\n100% tests passed, 0 tests failed out of 3\n\nTotal Test time (real) =   2.85 sec\n/home/runner/workspace/coding-task-factory/harbor-export/json-pointer-lookup/tests/feature_test.cpp: In function \u2018int main(int, char**)\u2019:\n/home/runner/workspace/coding-task-factory/harbor-export/json-pointer-lookup/tests/feature_test.cpp:12:35: error: \u2018class Json::Value\u2019 has no member named \u2018findByJsonPointer\u2019\n   12 |   if (test == \"root\") return root.findByJsonPointer(\"\") == &root ? 0 : 1;\n      |                                   ^~~~~~~~~~~~~~~~~\n/home/runner/workspace/coding-task-factory/harbor-export/json-pointer-lookup/tests/feature_test.cpp:14:37: error: \u2018class Json::Value\u2019 has no member named \u2018findByJsonPointer\u2019\n   14 |     const Json::Value* found = root.findByJsonPointer(\"/a~1b/~0key\");\n      |                                     ^~~~~~~~~~~~~~~~~\n/home/runner/workspace/coding-task-factory/harbor-export/json-pointer-lookup/tests/feature_test.cpp:18:37: error: \u2018class Json::Value\u2019 has no member named \u2018findByJsonPointer\u2019\n   18 |     const Json::Value* found = root.findByJsonPointer(\"/items/1\");\n      |                                     ^~~~~~~~~~~~~~~~~\n/home/runner/workspace/coding-task-factory/harbor-export/json-pointer-lookup/tests/feature_test.cpp:22:17: error: \u2018class Json::Value\u2019 has no member named \u2018findByJsonPointer\u2019\n   22 |     return root.findByJsonPointer(\"/a~2b\") == nullptr ? 0 : 1;\n      |                 ^~~~~~~~~~~~~~~~~\n/home/runner/workspace/coding-task-factory/harbor-export/json-pointer-lookup/tests/feature_test.cpp:25:17: error: \u2018class Json::Value\u2019 has no member named \u2018findByJsonPointer\u2019\n   25 |     return root.findByJsonPointer(\"/items/01\") == nullptr ? 0 : 1;\n      |                 ^~~~~~~~~~~~~~~~~\n/home/runner/workspace/coding-task-factory/harbor-export/json-pointer-lookup/tests/feature_test.cpp:28:17: error: \u2018class Json::Value\u2019 has no member named \u2018findByJsonPointer\u2019\n   28 |     return root.findByJsonPointer(\"/missing\") == nullptr &&\n      |                 ^~~~~~~~~~~~~~~~~\n/home/runner/workspace/coding-task-factory/harbor-export/json-pointer-lookup/tests/feature_test.cpp:29:25: error: \u2018class Json::Value\u2019 has no member named \u2018findByJsonPointer\u2019\n   29 |                    root.findByJsonPointer(\"/items/0/child\") == nullptr\n      |                         ^~~~~~~~~~~~~~~~~\nFeature tests did not compile; reward remains 0.\n",
+    "baseline_regressions_passed": true,
+    "baseline_reward": 0.0,
+    "commands": [
+      {
+        "command": "WORKSPACE_ROOT=<isolated checkout> TESTS_DIR=<package>/tests HARBOR_REWARD_FILE=<temp>/reward.txt bash tests/test.sh",
+        "exit_code": 0,
+        "phase": "baseline",
+        "reward": 0.0,
+        "seconds": 29.304
+      },
+      {
+        "command": "WORKSPACE_ROOT=<isolated checkout> SOLUTION_DIR=<package>/solution bash solution/solve.sh",
+        "exit_code": 0,
+        "phase": "reference",
+        "seconds": 0.013
+      },
+      {
+        "command": "WORKSPACE_ROOT=<isolated checkout> TESTS_DIR=<package>/tests HARBOR_REWARD_FILE=<temp>/reward.txt bash tests/test.sh",
+        "exit_code": 0,
+        "phase": "post_patch",
+        "reward": 1.0,
+        "seconds": 25.692
+      }
+    ],
+    "coverage_delta_percentage_points": null,
+    "coverage_reason": "No native gcovr adapter is configured in this build.",
+    "coverage_status": "unsupported",
+    "exact_native_command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJSONCPP_WITH_TESTS=ON && cmake --build build --parallel 2 && ctest --test-dir build --output-on-failure && c++ -std=c++11 -Iinclude tests/feature_test.cpp -Lbuild/lib -ljsoncpp",
+    "generated_at": "2026-12-01T04:11:18.040668+00:00",
+    "patched_behavior_exercised": true,
+    "patched_lines_exercised": null,
+    "post_patch_coverage_percent": null,
+    "post_patch_output_tail": "iteNestedObjects: OK\nTesting StreamWriterTest/multiLineArray: OK\nTesting StreamWriterTest/dropNullPlaceholders: OK\nTesting StreamWriterTest/enableYAMLCompatibility: OK\nTesting StreamWriterTest/indentation: OK\nTesting StreamWriterTest/writeZeroes: OK\nTesting StreamWriterTest/unicode: OK\nTesting StreamWriterTest/escapeControlCharacters: OK\nTesting ReaderTest/parseWithNoErrors: OK\nTesting ReaderTest/parseObject: OK\nTesting ReaderTest/parseArray: OK\nTesting ReaderTest/parseString: OK\nTesting ReaderTest/parseComment: OK\nTesting ReaderTest/streamParseWithNoErrors: OK\nTesting ReaderTest/parseWithNoErrorsTestingOffsets: OK\nTesting ReaderTest/parseWithOneError: OK\nTesting ReaderTest/parseSpecialFloat: OK\nTesting ReaderTest/strictModeParseNumber: OK\nTesting ReaderTest/parseChineseWithOneError: OK\nTesting ReaderTest/parseWithDetailError: OK\nTesting ReaderTest/pushErrorTest: OK\nTesting ReaderTest/allowNumericKeysTest: OK\nTesting ReaderTest/allowDroppedNullPlaceholders: OK\nTesting CharReaderTest/parseWithNoErrors: OK\nTesting CharReaderTest/parseWithNoErrorsTestingOffsets: OK\nTesting CharReaderTest/parseNumber: OK\nTesting CharReaderTest/parseString: OK\nTesting CharReaderTest/parseComment: OK\nTesting CharReaderTest/parseCommentsAfterValueScansLinearly: OK\nTesting CharReaderTest/parseObjectWithErrors: OK\nTesting CharReaderTest/parseArrayWithErrors: OK\nTesting CharReaderTest/parseWithOneError: OK\nTesting CharReaderTest/parseChineseWithOneError: OK\nTesting CharReaderTest/parseWithDetailError: OK\nTesting CharReaderTest/parseWithStackLimit: OK\nTesting CharReaderTest/testOperator: OK\nTesting CharReaderStrictModeTest/dupKeys: OK\nTesting CharReaderFailIfExtraTest/issue164: OK\nTesting CharReaderFailIfExtraTest/issue107: OK\nTesting CharReaderFailIfExtraTest/commentAfterObject: OK\nTesting CharReaderFailIfExtraTest/commentAfterArray: OK\nTesting CharReaderFailIfExtraTest/commentAfterBool: OK\nTesting CharReaderFailIfExtraTest/parseComment: OK\nTesting CharReaderAllowDropNullTest/issue178: OK\nTesting CharReaderAllowNumericKeysTest/allowNumericKeys: OK\nTesting CharReaderAllowSingleQuotesTest/issue182: OK\nTesting CharReaderAllowZeroesTest/issue176: OK\nTesting CharReaderAllowSpecialFloatsTest/specialFloat: OK\nTesting CharReaderAllowSpecialFloatsTest/issue209: OK\nTesting EscapeSequenceTest/readerParseEscapeSequence: OK\nTesting EscapeSequenceTest/charReaderParseEscapeSequence: OK\nTesting EscapeSequenceTest/writeEscapeSequence: OK\nTesting BuilderTest/settings: OK\nTesting BomTest/skipBom: OK\nTesting BomTest/notSkipBom: OK\nTesting IteratorTest/members: OK\nTesting IteratorTest/convert: OK\nTesting IteratorTest/decrement: OK\nTesting IteratorTest/reverseIterator: OK\nTesting IteratorTest/distance: OK\nTesting IteratorTest/nullValues: OK\nTesting IteratorTest/staticStringKey: OK\nTesting IteratorTest/names: OK\nTesting IteratorTest/indexes: OK\nTesting IteratorTest/constness: OK\nTesting RValueTest/moveConstruction: OK\nTesting FuzzTest/fuzzDoesntCrash: OK\nTesting ParseWithStructuredErrorsTest/success: OK\nTesting ParseWithStructuredErrorsTest/singleError: OK\nTesting MemberTemplateAs/BehavesSameAsNamedAs: OK\nTesting MemberTemplateIs/BehavesSameAsNamedIs: OK\nTesting VersionTest/VersionNumbersMatch: OK\nTesting VersionTest/RuntimeVersionString: OK\nAll 127 tests passed\n[100%] Built target jsoncpp_test\nInternal ctest changing into directory: /tmp/jsoncpp-local-validation-fnnivnoo/repo/build\nTest project /tmp/jsoncpp-local-validation-fnnivnoo/repo/build\n    Start 1: jsoncpp_readerwriter\n1/3 Test #1: jsoncpp_readerwriter ................   Passed    1.25 sec\n    Start 2: jsoncpp_readerwriter_json_checker\n2/3 Test #2: jsoncpp_readerwriter_json_checker ...   Passed    1.68 sec\n    Start 3: jsoncpp_test\n3/3 Test #3: jsoncpp_test ........................   Passed    0.01 sec\n\n100% tests passed, 0 tests failed out of 3\n\nTotal Test time (real) =   2.94 sec\nPASS root\nPASS escaped-object-keys\nPASS array-index\nPASS invalid-escape\nPASS invalid-index\nPASS missing-path\nFeature score: 6/6 = 1.0000\n",
+    "post_patch_regressions_passed": true,
+    "reason": null,
+    "reference_output_tail": "",
+    "reference_reward": 1.0,
+    "status": "valid",
+    "toolchain": {
+      "c++": "g++ (GCC) 16.2.0",
+      "cmake": "cmake version 3.31.6",
+      "ctest": "ctest version 3.31.6",
+      "python3": "Python 3.13.11"
+    }
+  }
+}

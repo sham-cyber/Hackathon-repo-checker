@@ -1,0 +1,16 @@
+{
+  "family": "writer-layout",
+  "goal": "Expose the existing styled-writer right margin as the StreamWriterBuilder setting rightMargin, defaulting to 74. A small configured margin must cause long arrays to wrap while the default keeps short arrays on one line.",
+  "native_test_command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJSONCPP_WITH_TESTS=ON; cmake --build build --parallel 2; ctest --test-dir build --output-on-failure; compile tests/feature_test.cpp and run every fail_to_pass case",
+  "patch_targets": [
+    "src/lib_json/json_writer.cpp"
+  ],
+  "repository_url": "https://github.com/open-source-parsers/jsoncpp",
+  "seed": 2,
+  "seed_mode": "selected",
+  "solution_summary": "Make the pretty-writer margin configurable; touches src/lib_json/json_writer.cpp",
+  "target_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
+  "task_family": "writer-layout",
+  "task_id": "configurable-right-margin",
+  "title": "Make the pretty-writer margin configurable"
+}

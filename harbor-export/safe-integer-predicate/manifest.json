@@ -1,0 +1,70 @@
+{
+  "family": "value-numeric-safety",
+  "generated_at": "2026-12-01T04:09:21.504788+00:00",
+  "goal": "Add Value::isSafeInteger() for JSON numbers that are finite, integral, and within the inclusive JavaScript safe-integer range [-(2^53-1), 2^53-1]. Reject fractional values, non-finite values, strings, booleans, and integers outside the range.",
+  "harbor_status": "pending",
+  "model_agent_status": "not_requested",
+  "native_test_command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJSONCPP_WITH_TESTS=ON; cmake --build build --parallel 2; ctest --test-dir build --output-on-failure; compile tests/feature_test.cpp and run every fail_to_pass case",
+  "patch_targets": [
+    "include/json/value.h",
+    "src/lib_json/json_value.cpp"
+  ],
+  "reference_patch_sha256": "6075a9dd77090de730aa3e710fdd41da2ded1365cb7f0c3a577985f9cad50bb5",
+  "repository_url": "https://github.com/open-source-parsers/jsoncpp",
+  "seed": 3,
+  "seed_mode": "selected",
+  "solution_summary": "Expose a JSON safe-integer predicate; touches include/json/value.h, src/lib_json/json_value.cpp",
+  "target_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
+  "target_license": "MIT",
+  "task_family": "value-numeric-safety",
+  "task_id": "safe-integer-predicate",
+  "title": "Expose a JSON safe-integer predicate",
+  "validation": {
+    "baseline_coverage_percent": null,
+    "baseline_output_tail": "teratorTest/convert: OK\nTesting IteratorTest/decrement: OK\nTesting IteratorTest/reverseIterator: OK\nTesting IteratorTest/distance: OK\nTesting IteratorTest/nullValues: OK\nTesting IteratorTest/staticStringKey: OK\nTesting IteratorTest/names: OK\nTesting IteratorTest/indexes: OK\nTesting IteratorTest/constness: OK\nTesting RValueTest/moveConstruction: OK\nTesting FuzzTest/fuzzDoesntCrash: OK\nTesting ParseWithStructuredErrorsTest/success: OK\nTesting ParseWithStructuredErrorsTest/singleError: OK\nTesting MemberTemplateAs/BehavesSameAsNamedAs: OK\nTesting MemberTemplateIs/BehavesSameAsNamedIs: OK\nTesting VersionTest/VersionNumbersMatch: OK\nTesting VersionTest/RuntimeVersionString: OK\nAll 127 tests passed\n[100%] Built target jsoncpp_test\nInternal ctest changing into directory: /tmp/jsoncpp-local-validation-206ejmcm/repo/build\nTest project /tmp/jsoncpp-local-validation-206ejmcm/repo/build\n    Start 1: jsoncpp_readerwriter\n1/3 Test #1: jsoncpp_readerwriter ................   Passed    1.23 sec\n    Start 2: jsoncpp_readerwriter_json_checker\n2/3 Test #2: jsoncpp_readerwriter_json_checker ...   Passed    1.98 sec\n    Start 3: jsoncpp_test\n3/3 Test #3: jsoncpp_test ........................   Passed    0.01 sec\n\n100% tests passed, 0 tests failed out of 3\n\nTotal Test time (real) =   3.22 sec\n/home/runner/workspace/coding-task-factory/harbor-export/safe-integer-predicate/tests/feature_test.cpp: In function \u2018int main(int, char**)\u2019:\n/home/runner/workspace/coding-task-factory/harbor-export/safe-integer-predicate/tests/feature_test.cpp:8:57: error: \u2018class Json::Value\u2019 has no member named \u2018isSafeInteger\u2019\n    8 |     return Json::Value(Json::Int64(9007199254740991LL)).isSafeInteger() &&\n      |                                                         ^~~~~~~~~~~~~\n/home/runner/workspace/coding-task-factory/harbor-export/safe-integer-predicate/tests/feature_test.cpp:9:66: error: \u2018class Json::Value\u2019 has no member named \u2018isSafeInteger\u2019\n    9 |                    Json::Value(Json::Int64(-9007199254740991LL)).isSafeInteger()\n      |                                                                  ^~~~~~~~~~~~~\n/home/runner/workspace/coding-task-factory/harbor-export/safe-integer-predicate/tests/feature_test.cpp:13:58: error: \u2018class Json::Value\u2019 has no member named \u2018isSafeInteger\u2019\n   13 |     return !Json::Value(Json::Int64(9007199254740992LL)).isSafeInteger() &&\n      |                                                          ^~~~~~~~~~~~~\n/home/runner/workspace/coding-task-factory/harbor-export/safe-integer-predicate/tests/feature_test.cpp:14:67: error: \u2018class Json::Value\u2019 has no member named \u2018isSafeInteger\u2019\n   14 |                    !Json::Value(Json::Int64(-9007199254740992LL)).isSafeInteger()\n      |                                                                   ^~~~~~~~~~~~~\n/home/runner/workspace/coding-task-factory/harbor-export/safe-integer-predicate/tests/feature_test.cpp:18:30: error: \u2018class Json::Value\u2019 has no member named \u2018isSafeInteger\u2019\n   18 |     return Json::Value(42.0).isSafeInteger() ? 0 : 1;\n      |                              ^~~~~~~~~~~~~\n/home/runner/workspace/coding-task-factory/harbor-export/safe-integer-predicate/tests/feature_test.cpp:21:31: error: \u2018class Json::Value\u2019 has no member named \u2018isSafeInteger\u2019\n   21 |     return !Json::Value(42.5).isSafeInteger() ? 0 : 1;\n      |                               ^~~~~~~~~~~~~\n/home/runner/workspace/coding-task-factory/harbor-export/safe-integer-predicate/tests/feature_test.cpp:24:31: error: \u2018class Json::Value\u2019 has no member named \u2018isSafeInteger\u2019\n   24 |     return !Json::Value(\"42\").isSafeInteger() &&\n      |                               ^~~~~~~~~~~~~\n/home/runner/workspace/coding-task-factory/harbor-export/safe-integer-predicate/tests/feature_test.cpp:25:39: error: \u2018class Json::Value\u2019 has no member named \u2018isSafeInteger\u2019\n   25 |                    !Json::Value(true).isSafeInteger()\n      |                                       ^~~~~~~~~~~~~\nFeature tests did not compile; reward remains 0.\n",
+    "baseline_regressions_passed": true,
+    "baseline_reward": 0.0,
+    "commands": [
+      {
+        "command": "WORKSPACE_ROOT=<isolated checkout> TESTS_DIR=<package>/tests HARBOR_REWARD_FILE=<temp>/reward.txt bash tests/test.sh",
+        "exit_code": 0,
+        "phase": "baseline",
+        "reward": 0.0,
+        "seconds": 31.478
+      },
+      {
+        "command": "WORKSPACE_ROOT=<isolated checkout> SOLUTION_DIR=<package>/solution bash solution/solve.sh",
+        "exit_code": 0,
+        "phase": "reference",
+        "seconds": 0.077
+      },
+      {
+        "command": "WORKSPACE_ROOT=<isolated checkout> TESTS_DIR=<package>/tests HARBOR_REWARD_FILE=<temp>/reward.txt bash tests/test.sh",
+        "exit_code": 0,
+        "phase": "post_patch",
+        "reward": 1.0,
+        "seconds": 29.233
+      }
+    ],
+    "coverage_delta_percentage_points": null,
+    "coverage_reason": "No native gcovr adapter is configured in this build.",
+    "coverage_status": "unsupported",
+    "exact_native_command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJSONCPP_WITH_TESTS=ON && cmake --build build --parallel 2 && ctest --test-dir build --output-on-failure && c++ -std=c++11 -Iinclude tests/feature_test.cpp -Lbuild/lib -ljsoncpp",
+    "generated_at": "2026-12-01T04:10:22.486881+00:00",
+    "patched_behavior_exercised": true,
+    "patched_lines_exercised": null,
+    "post_patch_coverage_percent": null,
+    "post_patch_output_tail": "terTest/writeNestedObjects: OK\nTesting StreamWriterTest/multiLineArray: OK\nTesting StreamWriterTest/dropNullPlaceholders: OK\nTesting StreamWriterTest/enableYAMLCompatibility: OK\nTesting StreamWriterTest/indentation: OK\nTesting StreamWriterTest/writeZeroes: OK\nTesting StreamWriterTest/unicode: OK\nTesting StreamWriterTest/escapeControlCharacters: OK\nTesting ReaderTest/parseWithNoErrors: OK\nTesting ReaderTest/parseObject: OK\nTesting ReaderTest/parseArray: OK\nTesting ReaderTest/parseString: OK\nTesting ReaderTest/parseComment: OK\nTesting ReaderTest/streamParseWithNoErrors: OK\nTesting ReaderTest/parseWithNoErrorsTestingOffsets: OK\nTesting ReaderTest/parseWithOneError: OK\nTesting ReaderTest/parseSpecialFloat: OK\nTesting ReaderTest/strictModeParseNumber: OK\nTesting ReaderTest/parseChineseWithOneError: OK\nTesting ReaderTest/parseWithDetailError: OK\nTesting ReaderTest/pushErrorTest: OK\nTesting ReaderTest/allowNumericKeysTest: OK\nTesting ReaderTest/allowDroppedNullPlaceholders: OK\nTesting CharReaderTest/parseWithNoErrors: OK\nTesting CharReaderTest/parseWithNoErrorsTestingOffsets: OK\nTesting CharReaderTest/parseNumber: OK\nTesting CharReaderTest/parseString: OK\nTesting CharReaderTest/parseComment: OK\nTesting CharReaderTest/parseCommentsAfterValueScansLinearly: OK\nTesting CharReaderTest/parseObjectWithErrors: OK\nTesting CharReaderTest/parseArrayWithErrors: OK\nTesting CharReaderTest/parseWithOneError: OK\nTesting CharReaderTest/parseChineseWithOneError: OK\nTesting CharReaderTest/parseWithDetailError: OK\nTesting CharReaderTest/parseWithStackLimit: OK\nTesting CharReaderTest/testOperator: OK\nTesting CharReaderStrictModeTest/dupKeys: OK\nTesting CharReaderFailIfExtraTest/issue164: OK\nTesting CharReaderFailIfExtraTest/issue107: OK\nTesting CharReaderFailIfExtraTest/commentAfterObject: OK\nTesting CharReaderFailIfExtraTest/commentAfterArray: OK\nTesting CharReaderFailIfExtraTest/commentAfterBool: OK\nTesting CharReaderFailIfExtraTest/parseComment: OK\nTesting CharReaderAllowDropNullTest/issue178: OK\nTesting CharReaderAllowNumericKeysTest/allowNumericKeys: OK\nTesting CharReaderAllowSingleQuotesTest/issue182: OK\nTesting CharReaderAllowZeroesTest/issue176: OK\nTesting CharReaderAllowSpecialFloatsTest/specialFloat: OK\nTesting CharReaderAllowSpecialFloatsTest/issue209: OK\nTesting EscapeSequenceTest/readerParseEscapeSequence: OK\nTesting EscapeSequenceTest/charReaderParseEscapeSequence: OK\nTesting EscapeSequenceTest/writeEscapeSequence: OK\nTesting BuilderTest/settings: OK\nTesting BomTest/skipBom: OK\nTesting BomTest/notSkipBom: OK\nTesting IteratorTest/members: OK\nTesting IteratorTest/convert: OK\nTesting IteratorTest/decrement: OK\nTesting IteratorTest/reverseIterator: OK\nTesting IteratorTest/distance: OK\nTesting IteratorTest/nullValues: OK\nTesting IteratorTest/staticStringKey: OK\nTesting IteratorTest/names: OK\nTesting IteratorTest/indexes: OK\nTesting IteratorTest/constness: OK\nTesting RValueTest/moveConstruction: OK\nTesting FuzzTest/fuzzDoesntCrash: OK\nTesting ParseWithStructuredErrorsTest/success: OK\nTesting ParseWithStructuredErrorsTest/singleError: OK\nTesting MemberTemplateAs/BehavesSameAsNamedAs: OK\nTesting MemberTemplateIs/BehavesSameAsNamedIs: OK\nTesting VersionTest/VersionNumbersMatch: OK\nTesting VersionTest/RuntimeVersionString: OK\nAll 127 tests passed\n[100%] Built target jsoncpp_test\nInternal ctest changing into directory: /tmp/jsoncpp-local-validation-206ejmcm/repo/build\nTest project /tmp/jsoncpp-local-validation-206ejmcm/repo/build\n    Start 1: jsoncpp_readerwriter\n1/3 Test #1: jsoncpp_readerwriter ................   Passed    1.30 sec\n    Start 2: jsoncpp_readerwriter_json_checker\n2/3 Test #2: jsoncpp_readerwriter_json_checker ...   Passed    1.61 sec\n    Start 3: jsoncpp_test\n3/3 Test #3: jsoncpp_test ........................   Passed    0.01 sec\n\n100% tests passed, 0 tests failed out of 3\n\nTotal Test time (real) =   2.92 sec\nPASS signed-boundary\nPASS outside-boundary\nPASS integral-real\nPASS fractional-real\nPASS non-number\nFeature score: 5/5 = 1.0000\n",
+    "post_patch_regressions_passed": true,
+    "reason": null,
+    "reference_output_tail": "",
+    "reference_reward": 1.0,
+    "status": "valid",
+    "toolchain": {
+      "c++": "g++ (GCC) 16.2.0",
+      "cmake": "cmake version 3.31.6",
+      "ctest": "ctest version 3.31.6",
+      "python3": "Python 3.13.11"
+    }
+  }
+}

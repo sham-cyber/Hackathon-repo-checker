@@ -1,0 +1,40 @@
+diff --git a/include/json/value.h b/include/json/value.h
+index f14a71c..dc59802 100644
+--- a/include/json/value.h
++++ b/include/json/value.h
+@@ -436,6 +436,8 @@ public:
+   bool isIntegral() const;
+   bool isDouble() const;
+   bool isNumeric() const;
++  /// Return true when this number is exactly representable as a JavaScript safe integer.
++  bool isSafeInteger() const;
+   bool isString() const;
+   bool isArray() const;
+   bool isObject() const;
+diff --git a/src/lib_json/json_value.cpp b/src/lib_json/json_value.cpp
+index ac88109..ae624d1 100644
+--- a/src/lib_json/json_value.cpp
++++ b/src/lib_json/json_value.cpp
+@@ -1472,6 +1472,22 @@ bool Value::isDouble() const {
+ 
+ bool Value::isNumeric() const { return isDouble(); }
+ 
++bool Value::isSafeInteger() const {
++  static constexpr LargestInt maxSafe = 9007199254740991LL;
++  switch (type()) {
++  case intValue:
++    return value_.int_ >= -maxSafe && value_.int_ <= maxSafe;
++  case uintValue:
++    return value_.uint_ <= static_cast<LargestUInt>(maxSafe);
++  case realValue:
++    return std::isfinite(value_.real_) && std::trunc(value_.real_) == value_.real_ &&
++           value_.real_ >= -static_cast<double>(maxSafe) &&
++           value_.real_ <= static_cast<double>(maxSafe);
++  default:
++    return false;
++  }
++}
++
+ bool Value::isString() const { return type() == stringValue; }
+ 
+ bool Value::isArray() const { return type() == arrayValue; }

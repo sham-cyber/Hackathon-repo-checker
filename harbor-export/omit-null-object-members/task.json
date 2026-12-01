@@ -1,0 +1,16 @@
+{
+  "family": "writer-filtering",
+  "goal": "Add a StreamWriterBuilder setting named omitNullObjectMembers. When enabled, omit object members whose values are null at every nesting level; preserve array nulls and the existing default behavior when the setting is disabled.",
+  "native_test_command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJSONCPP_WITH_TESTS=ON; cmake --build build --parallel 2; ctest --test-dir build --output-on-failure; compile tests/feature_test.cpp and run every fail_to_pass case",
+  "patch_targets": [
+    "src/lib_json/json_writer.cpp"
+  ],
+  "repository_url": "https://github.com/open-source-parsers/jsoncpp",
+  "seed": 1,
+  "seed_mode": "selected",
+  "solution_summary": "Add optional omission of null object members; touches src/lib_json/json_writer.cpp",
+  "target_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
+  "task_family": "writer-filtering",
+  "task_id": "omit-null-object-members",
+  "title": "Add optional omission of null object members"
+}

@@ -1,0 +1,8 @@
+{
+  "description": "All three upstream JsonCpp CTest targets must continue to pass.",
+  "tests": [
+    {
+      "command": "ctest --test-dir build --output-on-failure"
+    }
+  ]
+}

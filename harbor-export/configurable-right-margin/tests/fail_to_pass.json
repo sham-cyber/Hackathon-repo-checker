@@ -1,0 +1,12 @@
+{
+  "tests": [
+    {
+      "description": "Wraps an array when the configured margin is short.",
+      "id": "small-margin"
+    },
+    {
+      "description": "Keeps a long array compact when the configured margin is wider.",
+      "id": "raised-margin"
+    }
+  ]
+}

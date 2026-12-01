@@ -1,0 +1,28 @@
+{
+  "tests": [
+    {
+      "description": "Resolves the empty pointer to the root value.",
+      "id": "root"
+    },
+    {
+      "description": "Decodes slash and tilde escapes in object keys.",
+      "id": "escaped-object-keys"
+    },
+    {
+      "description": "Resolves a canonical array index.",
+      "id": "array-index"
+    },
+    {
+      "description": "Rejects malformed tilde escapes.",
+      "id": "invalid-escape"
+    },
+    {
+      "description": "Rejects leading-zero array indexes.",
+      "id": "invalid-index"
+    },
+    {
+      "description": "Returns nullptr for missing members and scalar traversal.",
+      "id": "missing-path"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "tests": [
+    {
+      "description": "Escapes forward slashes inside string values.",
+      "id": "string-value"
+    },
+    {
+      "description": "Escapes forward slashes inside object member names.",
+      "id": "object-key"
+    }
+  ]
+}

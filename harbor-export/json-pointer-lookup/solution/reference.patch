@@ -1,0 +1,108 @@
+diff --git a/include/json/value.h b/include/json/value.h
+index f14a71c..6cec265 100644
+--- a/include/json/value.h
++++ b/include/json/value.h
+@@ -649,6 +649,9 @@ public:
+   /// Return true if the object has a member named key.
+   /// \param key may contain embedded nulls.
+   bool isMember(const String& key) const;
++  /// Find a value using an RFC 6901 JSON Pointer; return nullptr if absent or invalid.
++  Value* findByJsonPointer(const String& pointer);
++  const Value* findByJsonPointer(const String& pointer) const;
+   /// Same as isMember(String const& key)const
+   bool isMember(const char* begin, const char* end) const;
+ 
+diff --git a/src/lib_json/json_value.cpp b/src/lib_json/json_value.cpp
+index ac88109..649685c 100644
+--- a/src/lib_json/json_value.cpp
++++ b/src/lib_json/json_value.cpp
+@@ -14,6 +14,7 @@
+ #include <cstddef>
+ #include <cstring>
+ #include <iostream>
++#include <limits>
+ #include <sstream>
+ #include <utility>
+ 
+@@ -1329,6 +1330,81 @@ bool Value::isMember(String const& key) const {
+   return isMember(key.data(), key.data() + key.length());
+ }
+ 
++static bool decodePointerToken(const String& encoded, String& decoded) {
++  decoded.clear();
++  for (size_t i = 0; i < encoded.size(); ++i) {
++    if (encoded[i] != '~') {
++      decoded += encoded[i];
++      continue;
++    }
++    if (++i == encoded.size())
++      return false;
++    if (encoded[i] == '0')
++      decoded += '~';
++    else if (encoded[i] == '1')
++      decoded += '/';
++    else
++      return false;
++  }
++  return true;
++}
++
++static bool parsePointerIndex(const String& token, ArrayIndex& index) {
++  if (token.empty() || (token.size() > 1 && token[0] == '0'))
++    return false;
++  size_t value = 0;
++  for (char digit : token) {
++    if (digit < '0' || digit > '9')
++      return false;
++    const size_t number = static_cast<size_t>(digit - '0');
++    if (value > (std::numeric_limits<ArrayIndex>::max() - number) / 10)
++      return false;
++    value = value * 10 + number;
++  }
++  index = static_cast<ArrayIndex>(value);
++  return true;
++}
++
++const Value* Value::findByJsonPointer(const String& pointer) const {
++  if (pointer.empty())
++    return this;
++  if (pointer[0] != '/')
++    return nullptr;
++
++  const Value* current = this;
++  size_t start = 1;
++  while (true) {
++    const size_t separator = pointer.find('/', start);
++    const String encoded = pointer.substr(
++        start, separator == String::npos ? String::npos : separator - start);
++    String token;
++    if (!decodePointerToken(encoded, token))
++      return nullptr;
++
++    if (current->isObject()) {
++      if (!current->isMember(token))
++        return nullptr;
++      current = &(*current)[token];
++    } else if (current->isArray()) {
++      ArrayIndex index = 0;
++      if (!parsePointerIndex(token, index) || !current->isValidIndex(index))
++        return nullptr;
++      current = &(*current)[index];
++    } else {
++      return nullptr;
++    }
++
++    if (separator == String::npos)
++      return current;
++    start = separator + 1;
++  }
++}
++
++Value* Value::findByJsonPointer(const String& pointer) {
++  return const_cast<Value*>(
++      static_cast<const Value*>(this)->findByJsonPointer(pointer));
++}
++
+ Value::Members Value::getMemberNames() const {
+   JSON_ASSERT_MESSAGE(
+       type() == nullValue || type() == objectValue,

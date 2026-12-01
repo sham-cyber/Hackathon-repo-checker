@@ -1,0 +1,17 @@
+{
+  "family": "value-numeric-safety",
+  "goal": "Add Value::isSafeInteger() for JSON numbers that are finite, integral, and within the inclusive JavaScript safe-integer range [-(2^53-1), 2^53-1]. Reject fractional values, non-finite values, strings, booleans, and integers outside the range.",
+  "native_test_command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJSONCPP_WITH_TESTS=ON; cmake --build build --parallel 2; ctest --test-dir build --output-on-failure; compile tests/feature_test.cpp and run every fail_to_pass case",
+  "patch_targets": [
+    "include/json/value.h",
+    "src/lib_json/json_value.cpp"
+  ],
+  "repository_url": "https://github.com/open-source-parsers/jsoncpp",
+  "seed": 3,
+  "seed_mode": "selected",
+  "solution_summary": "Expose a JSON safe-integer predicate; touches include/json/value.h, src/lib_json/json_value.cpp",
+  "target_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
+  "task_family": "value-numeric-safety",
+  "task_id": "safe-integer-predicate",
+  "title": "Expose a JSON safe-integer predicate"
+}

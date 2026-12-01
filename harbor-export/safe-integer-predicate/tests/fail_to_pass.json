@@ -1,0 +1,24 @@
+{
+  "tests": [
+    {
+      "description": "Accepts the positive and negative safe-integer limits.",
+      "id": "signed-boundary"
+    },
+    {
+      "description": "Rejects integers immediately beyond the safe range.",
+      "id": "outside-boundary"
+    },
+    {
+      "description": "Accepts an exactly integral real within the safe range.",
+      "id": "integral-real"
+    },
+    {
+      "description": "Rejects a fractional real value.",
+      "id": "fractional-real"
+    },
+    {
+      "description": "Rejects strings and booleans.",
+      "id": "non-number"
+    }
+  ]
+}

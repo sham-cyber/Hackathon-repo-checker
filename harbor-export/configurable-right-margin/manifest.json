@@ -1,0 +1,69 @@
+{
+  "family": "writer-layout",
+  "generated_at": "2026-12-01T04:08:43.413812+00:00",
+  "goal": "Expose the existing styled-writer right margin as the StreamWriterBuilder setting rightMargin, defaulting to 74. A small configured margin must cause long arrays to wrap while the default keeps short arrays on one line.",
+  "harbor_status": "pending",
+  "model_agent_status": "not_requested",
+  "native_test_command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJSONCPP_WITH_TESTS=ON; cmake --build build --parallel 2; ctest --test-dir build --output-on-failure; compile tests/feature_test.cpp and run every fail_to_pass case",
+  "patch_targets": [
+    "src/lib_json/json_writer.cpp"
+  ],
+  "reference_patch_sha256": "ccd5e3352db985cca70c715dd646c32483c6a04b38dce341c75ec08120006608",
+  "repository_url": "https://github.com/open-source-parsers/jsoncpp",
+  "seed": 2,
+  "seed_mode": "selected",
+  "solution_summary": "Make the pretty-writer margin configurable; touches src/lib_json/json_writer.cpp",
+  "target_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
+  "target_license": "MIT",
+  "task_family": "writer-layout",
+  "task_id": "configurable-right-margin",
+  "title": "Make the pretty-writer margin configurable",
+  "validation": {
+    "baseline_coverage_percent": null,
+    "baseline_output_tail": " OK\nTesting StreamWriterTest/writeArrays: OK\nTesting StreamWriterTest/writeNestedObjects: OK\nTesting StreamWriterTest/multiLineArray: OK\nTesting StreamWriterTest/dropNullPlaceholders: OK\nTesting StreamWriterTest/enableYAMLCompatibility: OK\nTesting StreamWriterTest/indentation: OK\nTesting StreamWriterTest/writeZeroes: OK\nTesting StreamWriterTest/unicode: OK\nTesting StreamWriterTest/escapeControlCharacters: OK\nTesting ReaderTest/parseWithNoErrors: OK\nTesting ReaderTest/parseObject: OK\nTesting ReaderTest/parseArray: OK\nTesting ReaderTest/parseString: OK\nTesting ReaderTest/parseComment: OK\nTesting ReaderTest/streamParseWithNoErrors: OK\nTesting ReaderTest/parseWithNoErrorsTestingOffsets: OK\nTesting ReaderTest/parseWithOneError: OK\nTesting ReaderTest/parseSpecialFloat: OK\nTesting ReaderTest/strictModeParseNumber: OK\nTesting ReaderTest/parseChineseWithOneError: OK\nTesting ReaderTest/parseWithDetailError: OK\nTesting ReaderTest/pushErrorTest: OK\nTesting ReaderTest/allowNumericKeysTest: OK\nTesting ReaderTest/allowDroppedNullPlaceholders: OK\nTesting CharReaderTest/parseWithNoErrors: OK\nTesting CharReaderTest/parseWithNoErrorsTestingOffsets: OK\nTesting CharReaderTest/parseNumber: OK\nTesting CharReaderTest/parseString: OK\nTesting CharReaderTest/parseComment: OK\nTesting CharReaderTest/parseCommentsAfterValueScansLinearly: OK\nTesting CharReaderTest/parseObjectWithErrors: OK\nTesting CharReaderTest/parseArrayWithErrors: OK\nTesting CharReaderTest/parseWithOneError: OK\nTesting CharReaderTest/parseChineseWithOneError: OK\nTesting CharReaderTest/parseWithDetailError: OK\nTesting CharReaderTest/parseWithStackLimit: OK\nTesting CharReaderTest/testOperator: OK\nTesting CharReaderStrictModeTest/dupKeys: OK\nTesting CharReaderFailIfExtraTest/issue164: OK\nTesting CharReaderFailIfExtraTest/issue107: OK\nTesting CharReaderFailIfExtraTest/commentAfterObject: OK\nTesting CharReaderFailIfExtraTest/commentAfterArray: OK\nTesting CharReaderFailIfExtraTest/commentAfterBool: OK\nTesting CharReaderFailIfExtraTest/parseComment: OK\nTesting CharReaderAllowDropNullTest/issue178: OK\nTesting CharReaderAllowNumericKeysTest/allowNumericKeys: OK\nTesting CharReaderAllowSingleQuotesTest/issue182: OK\nTesting CharReaderAllowZeroesTest/issue176: OK\nTesting CharReaderAllowSpecialFloatsTest/specialFloat: OK\nTesting CharReaderAllowSpecialFloatsTest/issue209: OK\nTesting EscapeSequenceTest/readerParseEscapeSequence: OK\nTesting EscapeSequenceTest/charReaderParseEscapeSequence: OK\nTesting EscapeSequenceTest/writeEscapeSequence: OK\nTesting BuilderTest/settings: OK\nTesting BomTest/skipBom: OK\nTesting BomTest/notSkipBom: OK\nTesting IteratorTest/members: OK\nTesting IteratorTest/convert: OK\nTesting IteratorTest/decrement: OK\nTesting IteratorTest/reverseIterator: OK\nTesting IteratorTest/distance: OK\nTesting IteratorTest/nullValues: OK\nTesting IteratorTest/staticStringKey: OK\nTesting IteratorTest/names: OK\nTesting IteratorTest/indexes: OK\nTesting IteratorTest/constness: OK\nTesting RValueTest/moveConstruction: OK\nTesting FuzzTest/fuzzDoesntCrash: OK\nTesting ParseWithStructuredErrorsTest/success: OK\nTesting ParseWithStructuredErrorsTest/singleError: OK\nTesting MemberTemplateAs/BehavesSameAsNamedAs: OK\nTesting MemberTemplateIs/BehavesSameAsNamedIs: OK\nTesting VersionTest/VersionNumbersMatch: OK\nTesting VersionTest/RuntimeVersionString: OK\nAll 127 tests passed\n[100%] Built target jsoncpp_test\nInternal ctest changing into directory: /tmp/jsoncpp-local-validation-qd6b9yh6/repo/build\nTest project /tmp/jsoncpp-local-validation-qd6b9yh6/repo/build\n    Start 1: jsoncpp_readerwriter\n1/3 Test #1: jsoncpp_readerwriter ................   Passed    1.48 sec\n    Start 2: jsoncpp_readerwriter_json_checker\n2/3 Test #2: jsoncpp_readerwriter_json_checker ...   Passed    1.71 sec\n    Start 3: jsoncpp_test\n3/3 Test #3: jsoncpp_test ........................   Passed    0.01 sec\n\n100% tests passed, 0 tests failed out of 3\n\nTotal Test time (real) =   3.20 sec\nFAIL small-margin\nFAIL raised-margin\nFeature score: 0/2 = 0.0000\n",
+    "baseline_regressions_passed": true,
+    "baseline_reward": 0.0,
+    "commands": [
+      {
+        "command": "WORKSPACE_ROOT=<isolated checkout> TESTS_DIR=<package>/tests HARBOR_REWARD_FILE=<temp>/reward.txt bash tests/test.sh",
+        "exit_code": 0,
+        "phase": "baseline",
+        "reward": 0.0,
+        "seconds": 28.481
+      },
+      {
+        "command": "WORKSPACE_ROOT=<isolated checkout> SOLUTION_DIR=<package>/solution bash solution/solve.sh",
+        "exit_code": 0,
+        "phase": "reference",
+        "seconds": 0.016
+      },
+      {
+        "command": "WORKSPACE_ROOT=<isolated checkout> TESTS_DIR=<package>/tests HARBOR_REWARD_FILE=<temp>/reward.txt bash tests/test.sh",
+        "exit_code": 0,
+        "phase": "post_patch",
+        "reward": 1.0,
+        "seconds": 9.225
+      }
+    ],
+    "coverage_delta_percentage_points": null,
+    "coverage_reason": "No native gcovr adapter is configured in this build.",
+    "coverage_status": "unsupported",
+    "exact_native_command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJSONCPP_WITH_TESTS=ON && cmake --build build --parallel 2 && ctest --test-dir build --output-on-failure && c++ -std=c++11 -Iinclude tests/feature_test.cpp -Lbuild/lib -ljsoncpp",
+    "generated_at": "2026-12-01T04:09:21.284397+00:00",
+    "patched_behavior_exercised": true,
+    "patched_lines_exercised": null,
+    "post_patch_coverage_percent": null,
+    "post_patch_output_tail": "rrays: OK\nTesting StreamWriterTest/writeNestedObjects: OK\nTesting StreamWriterTest/multiLineArray: OK\nTesting StreamWriterTest/dropNullPlaceholders: OK\nTesting StreamWriterTest/enableYAMLCompatibility: OK\nTesting StreamWriterTest/indentation: OK\nTesting StreamWriterTest/writeZeroes: OK\nTesting StreamWriterTest/unicode: OK\nTesting StreamWriterTest/escapeControlCharacters: OK\nTesting ReaderTest/parseWithNoErrors: OK\nTesting ReaderTest/parseObject: OK\nTesting ReaderTest/parseArray: OK\nTesting ReaderTest/parseString: OK\nTesting ReaderTest/parseComment: OK\nTesting ReaderTest/streamParseWithNoErrors: OK\nTesting ReaderTest/parseWithNoErrorsTestingOffsets: OK\nTesting ReaderTest/parseWithOneError: OK\nTesting ReaderTest/parseSpecialFloat: OK\nTesting ReaderTest/strictModeParseNumber: OK\nTesting ReaderTest/parseChineseWithOneError: OK\nTesting ReaderTest/parseWithDetailError: OK\nTesting ReaderTest/pushErrorTest: OK\nTesting ReaderTest/allowNumericKeysTest: OK\nTesting ReaderTest/allowDroppedNullPlaceholders: OK\nTesting CharReaderTest/parseWithNoErrors: OK\nTesting CharReaderTest/parseWithNoErrorsTestingOffsets: OK\nTesting CharReaderTest/parseNumber: OK\nTesting CharReaderTest/parseString: OK\nTesting CharReaderTest/parseComment: OK\nTesting CharReaderTest/parseCommentsAfterValueScansLinearly: OK\nTesting CharReaderTest/parseObjectWithErrors: OK\nTesting CharReaderTest/parseArrayWithErrors: OK\nTesting CharReaderTest/parseWithOneError: OK\nTesting CharReaderTest/parseChineseWithOneError: OK\nTesting CharReaderTest/parseWithDetailError: OK\nTesting CharReaderTest/parseWithStackLimit: OK\nTesting CharReaderTest/testOperator: OK\nTesting CharReaderStrictModeTest/dupKeys: OK\nTesting CharReaderFailIfExtraTest/issue164: OK\nTesting CharReaderFailIfExtraTest/issue107: OK\nTesting CharReaderFailIfExtraTest/commentAfterObject: OK\nTesting CharReaderFailIfExtraTest/commentAfterArray: OK\nTesting CharReaderFailIfExtraTest/commentAfterBool: OK\nTesting CharReaderFailIfExtraTest/parseComment: OK\nTesting CharReaderAllowDropNullTest/issue178: OK\nTesting CharReaderAllowNumericKeysTest/allowNumericKeys: OK\nTesting CharReaderAllowSingleQuotesTest/issue182: OK\nTesting CharReaderAllowZeroesTest/issue176: OK\nTesting CharReaderAllowSpecialFloatsTest/specialFloat: OK\nTesting CharReaderAllowSpecialFloatsTest/issue209: OK\nTesting EscapeSequenceTest/readerParseEscapeSequence: OK\nTesting EscapeSequenceTest/charReaderParseEscapeSequence: OK\nTesting EscapeSequenceTest/writeEscapeSequence: OK\nTesting BuilderTest/settings: OK\nTesting BomTest/skipBom: OK\nTesting BomTest/notSkipBom: OK\nTesting IteratorTest/members: OK\nTesting IteratorTest/convert: OK\nTesting IteratorTest/decrement: OK\nTesting IteratorTest/reverseIterator: OK\nTesting IteratorTest/distance: OK\nTesting IteratorTest/nullValues: OK\nTesting IteratorTest/staticStringKey: OK\nTesting IteratorTest/names: OK\nTesting IteratorTest/indexes: OK\nTesting IteratorTest/constness: OK\nTesting RValueTest/moveConstruction: OK\nTesting FuzzTest/fuzzDoesntCrash: OK\nTesting ParseWithStructuredErrorsTest/success: OK\nTesting ParseWithStructuredErrorsTest/singleError: OK\nTesting MemberTemplateAs/BehavesSameAsNamedAs: OK\nTesting MemberTemplateIs/BehavesSameAsNamedIs: OK\nTesting VersionTest/VersionNumbersMatch: OK\nTesting VersionTest/RuntimeVersionString: OK\nAll 127 tests passed\n[ 88%] Built target jsoncpp_test\n[100%] Built target jsoncpp_object\nInternal ctest changing into directory: /tmp/jsoncpp-local-validation-qd6b9yh6/repo/build\nTest project /tmp/jsoncpp-local-validation-qd6b9yh6/repo/build\n    Start 1: jsoncpp_readerwriter\n1/3 Test #1: jsoncpp_readerwriter ................   Passed    1.24 sec\n    Start 2: jsoncpp_readerwriter_json_checker\n2/3 Test #2: jsoncpp_readerwriter_json_checker ...   Passed    1.71 sec\n    Start 3: jsoncpp_test\n3/3 Test #3: jsoncpp_test ........................   Passed    0.01 sec\n\n100% tests passed, 0 tests failed out of 3\n\nTotal Test time (real) =   2.96 sec\nPASS small-margin\nPASS raised-margin\nFeature score: 2/2 = 1.0000\n",
+    "post_patch_regressions_passed": true,
+    "reason": null,
+    "reference_output_tail": "",
+    "reference_reward": 1.0,
+    "status": "valid",
+    "toolchain": {
+      "c++": "g++ (GCC) 16.2.0",
+      "cmake": "cmake version 3.31.6",
+      "ctest": "ctest version 3.31.6",
+      "python3": "Python 3.13.11"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+diff --git a/src/lib_json/json_writer.cpp b/src/lib_json/json_writer.cpp
+index ac14eb1..32e38ac 100644
+--- a/src/lib_json/json_writer.cpp
++++ b/src/lib_json/json_writer.cpp
+@@ -821,8 +821,8 @@ struct BuiltStyledStreamWriter : public StreamWriter {
+   BuiltStyledStreamWriter(String indentation, CommentStyle::Enum cs,
+                           String colonSymbol, String nullSymbol,
+                           String endingLineFeedSymbol, bool useSpecialFloats,
+-                          bool emitUTF8, unsigned int precision,
+-                          PrecisionType precisionType);
++                          bool emitUTF8, bool omitNullObjectMembers,
++                          unsigned int precision, PrecisionType precisionType);
+   int write(Value const& root, OStream* sout) override;
+ 
+ private:
+@@ -852,19 +852,22 @@ private:
+   bool indented_ : 1;
+   bool useSpecialFloats_ : 1;
+   bool emitUTF8_ : 1;
++  bool omitNullObjectMembers_ : 1;
+   unsigned int precision_;
+   PrecisionType precisionType_;
+ };
+ BuiltStyledStreamWriter::BuiltStyledStreamWriter(
+     String indentation, CommentStyle::Enum cs, String colonSymbol,
+     String nullSymbol, String endingLineFeedSymbol, bool useSpecialFloats,
+-    bool emitUTF8, unsigned int precision, PrecisionType precisionType)
++    bool emitUTF8, bool omitNullObjectMembers, unsigned int precision,
++    PrecisionType precisionType)
+     : rightMargin_(74), indentation_(std::move(indentation)), cs_(cs),
+       colonSymbol_(std::move(colonSymbol)), nullSymbol_(std::move(nullSymbol)),
+       endingLineFeedSymbol_(std::move(endingLineFeedSymbol)),
+       addChildValues_(false), indented_(false),
+       useSpecialFloats_(useSpecialFloats), emitUTF8_(emitUTF8),
+-      precision_(precision), precisionType_(precisionType) {}
++      omitNullObjectMembers_(omitNullObjectMembers), precision_(precision),
++      precisionType_(precisionType) {}
+ int BuiltStyledStreamWriter::write(Value const& root, OStream* sout) {
+   sout_ = sout;
+   addChildValues_ = false;
+@@ -914,7 +917,11 @@ void BuiltStyledStreamWriter::writeValue(Value const& value) {
+     writeArrayValue(value);
+     break;
+   case objectValue: {
+-    Value::Members members(value.getMemberNames());
++    Value::Members members;
++    for (const auto& name : value.getMemberNames()) {
++      if (!omitNullObjectMembers_ || !value[name].isNull())
++        members.push_back(name);
++    }
+     if (members.empty())
+       pushValue("{}");
+     else {
+@@ -1109,6 +1116,8 @@ StreamWriter* StreamWriterBuilder::newStreamWriter() const {
+   const bool dnp = settings_["dropNullPlaceholders"].asBool();
+   const bool usf = settings_["useSpecialFloats"].asBool();
+   const bool emitUTF8 = settings_["emitUTF8"].asBool();
++  const bool omitNullObjectMembers =
++      settings_["omitNullObjectMembers"].asBool();
+   unsigned int pre = settings_["precision"].asUInt();
+   CommentStyle::Enum cs = CommentStyle::All;
+   if (cs_str == "All") {
+@@ -1140,8 +1149,8 @@ StreamWriter* StreamWriterBuilder::newStreamWriter() const {
+     pre = 17;
+   String endingLineFeedSymbol;
+   return new BuiltStyledStreamWriter(indentation, cs, colonSymbol, nullSymbol,
+-                                     endingLineFeedSymbol, usf, emitUTF8, pre,
+-                                     precisionType);
++                                     endingLineFeedSymbol, usf, emitUTF8,
++                                     omitNullObjectMembers, pre, precisionType);
+ }
+ 
+ bool StreamWriterBuilder::validate(Json::Value* invalid) const {
+@@ -1152,6 +1161,7 @@ bool StreamWriterBuilder::validate(Json::Value* invalid) const {
+       "dropNullPlaceholders",
+       "useSpecialFloats",
+       "emitUTF8",
++      "omitNullObjectMembers",
+       "precision",
+       "precisionType",
+   };
+@@ -1179,6 +1189,7 @@ void StreamWriterBuilder::setDefaults(Json::Value* settings) {
+   (*settings)["dropNullPlaceholders"] = false;
+   (*settings)["useSpecialFloats"] = false;
+   (*settings)["emitUTF8"] = false;
++  (*settings)["omitNullObjectMembers"] = false;
+   (*settings)["precision"] = 17;
+   (*settings)["precisionType"] = "significant";
+   //! [StreamWriterBuilderDefaults]
